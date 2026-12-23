@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel='icon' href='data:,'><title>深渊回响 · 失联泵站</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --paper: #f7edda;
+  --gold: #ffaf4f;
+  --teal: #74f0db;
+  --night: #081215;
+  --mono: Bahnschrift, Consolas, monospace;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  font:
+    16px 'Microsoft YaHei UI',
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--paper);
+  background: var(--night);
+  overflow: hidden;
+  user-select: none;
+}
+#view,
+#cover,
+#hud,
+#dialog,
+#wound,
+.picture {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#cover {
+  background: #040e12;
+  isolation: isolate;
+}
+.picture {
+  background: url(station-915da8419557.png) center/cover;
+  left: 12%;
+  width: 93%;
+  z-index: -3;
+}
+#cover:before,
+#cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+#cover:before {
+  background:
+    linear-gradient(
+      90deg,
+      #040e12 0%,
+      #040e12 12%,
+      #040e12ef 17%,
+      #031014b8 28%,
+      #07161814 55%,
+      transparent 73%
+    ),
+    linear-gradient(0deg, #02090dd9, transparent 27%, transparent 80%, #02131b87);
+}
+#cover:after {
+  opacity: 0.14;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='186' height='186'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h186v186H0z'/%3E%3C/svg%3E");
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.2s,
+    transform 0.2s,
+    background-color 0.2s;
+}
+button:hover {
+  color: var(--gold);
+}
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+button:disabled {
+  opacity: 0.6;
+}
+svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+.brand,
+#options,
+main,
+.signal {
+  position: absolute;
+  left: 6.3%;
+}
+.brand,
+#options,
+.chapter,
+.signal,
+#wave {
+  display: flex;
+  align-items: center;
+}
+.brand,
+#options {
+  top: 5.7%;
+  height: 38px;
+}
+.brand {
+  font-size: 15px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  gap: 15px;
+}
+.brand svg {
+  width: 42px;
+  height: 38px;
+  color: var(--gold);
+  stroke-width: 3;
+}
+.brand i {
+  height: 15px;
+  width: 1px;
+  background: #f9fbf677;
+}
+.brand span {
+  font-size: 13px;
+  color: #c0cfc8;
+  font-weight: 400;
+}
+#options {
+  left: auto;
+  right: 4.2%;
+  gap: 18px;
+}
+#options button {
+  height: 42px;
+  width: 42px;
+  filter: drop-shadow(0 2px 4px black);
+}
+main {
+  top: 47.8%;
+  transform: translateY(-50%);
+}
+.chapter {
+  font-size: clamp(15px, 1.25vw, 23px);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.35em;
+  gap: 15px;
+  margin-bottom: 2.4vh;
+}
+.chapter i {
+  width: 46px;
+  height: 12px;
+  background: repeating-linear-gradient(-60deg, transparent 0 5px, currentColor 5px 9px);
+}
+h1 {
+  font-family: STZhongsong, SimSun, 'Songti SC', serif;
+  font-weight: 900;
+  font-size: clamp(52px, min(7.25vw, 12.6vh), 154px);
+  line-height: 1.18;
+  margin: 0;
+  letter-spacing: 0.038em;
+  -webkit-text-stroke: 0.006em currentColor;
+  text-shadow: 0 5px 28px #0009;
+}
+.english {
+  font: 500 clamp(13px, 1.13vw, 23px) var(--mono);
+  letter-spacing: 0.85em;
+  margin-top: 1.2vh;
+  color: #dedccc;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.english:after {
+  content: '';
+  background: linear-gradient(90deg, #c0c6b991, transparent);
+  height: 1px;
+  flex: 1;
+}
+nav {
+  margin-top: 7.2vh;
+  display: grid;
+  justify-items: start;
+  gap: 2.1vh;
+}
+.primary {
+  width: clamp(222px, 19vw, 358px);
+  height: clamp(53px, 7.4vh, 85px);
+  justify-content: space-between;
+  padding: 0 24px 0 30px;
+  color: #151513;
+  background: linear-gradient(108deg, #ffca78, #f9a43e);
+  font-weight: 800;
+  font-size: clamp(19px, 1.52vw, 30px);
+  letter-spacing: 0.18em;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+.primary svg {
+  stroke-width: 2.7;
+}
+.primary:hover {
+  color: #071013;
+  background: #ffda9e;
+  transform: translateX(5px);
+}
+#manual {
+  gap: 14px;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  padding: 10px 0;
+}
+.signal {
+  bottom: 6.2%;
+  gap: 19px;
+  color: #dddcd2;
+}
+.signal small,
+.mission small,
+#radio small,
+.sheet small {
+  font:
+    600 13px var(--mono),
+    'Microsoft YaHei';
+  letter-spacing: 0.14em;
+  color: var(--teal);
+}
+.signal p {
+  margin: 8px 0 0;
+  font-size: clamp(14px, 1.03vw, 19px);
+  letter-spacing: 0.04em;
+}
+#wave {
+  gap: 3px;
+  height: 50px;
+}
+#wave i {
+  width: 2px;
+  background: var(--teal);
+  animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+  from {
+    transform: scaleY(0.25);
+    opacity: 0.5;
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+#dialog {
+  display: grid;
+  place-items: center;
+  background: #02090dde;
+  backdrop-filter: blur(9px);
+  overflow: auto;
+  padding: 3vh 0;
+}
+.sheet {
+  width: min(490px, 90vw);
+  padding: 25px 10px;
+}
+.sheet h2 {
+  font-size: 34px;
+  letter-spacing: 0.14em;
+  margin: 10px 0 23px;
+}
+.sheet p {
+  line-height: 1.85;
+  color: #d9dfdc;
+}
+.sheet strong {
+  color: var(--gold);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #b3d0c337;
+  color: #dae3dc;
+  font-size: 15px;
+}
+.row b {
+  color: var(--gold);
+  font-weight: 550;
+}
+.sheet button {
+  margin-top: 14px;
+  width: 100%;
+  height: 52px;
+  justify-content: center;
+}
+.sheet .plain {
+  border: 1px solid #b3d0c352;
+}
+#hud {
+  pointer-events: none;
+  text-shadow:
+    0 2px 4px #000,
+    0 1px 11px #000;
+  background: radial-gradient(ellipse at 50% 48%, transparent 32%, #01071322 67%, #01050bd1 105%);
+}
+#hud > div {
+  position: absolute;
+}
+.mission,
+.life {
+  left: 3.5%;
+}
+.mission,
+.hint {
+  top: 5%;
+}
+.hint,
+.ammo {
+  right: 3.5%;
+}
+.hint,
+#cool,
+.ammo div {
+  font-size: 14px;
+  color: #edf0e8;
+}
+.mission {
+  font-weight: bold;
+  font-size: clamp(16px, 1.4vw, 23px);
+}
+#objective {
+  margin-top: 7px;
+}
+#direction {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--gold);
+}
+#reticle,
+#marker,
+#prompt,
+#radio {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+#reticle {
+  height: 5px;
+  width: 5px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #000;
+}
+#reticle:after,
+#reticle:before,
+#reticle i {
+  content: '';
+  position: absolute;
+  inset: -13px;
+  border-radius: 50%;
+  border: 1px solid #fafdf690;
+}
+#reticle:before {
+  inset: -20px;
+  border: 0;
+  background: conic-gradient(var(--accent) var(--fill), transparent 0);
+  mask: radial-gradient(transparent 58%, #000 60%);
+}
+#reticle i {
+  border: 2px solid white;
+  clip-path: polygon(0 45%, 100% 45%, 100% 55%, 0 55%);
+}
+#marker {
+  opacity: 0;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%) rotate(45deg) scale(var(--size, 1));
+  color: #fff6dc;
+  filter: drop-shadow(0 1px 2px #100903);
+}
+#marker:before,
+#marker:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(currentColor, currentColor) left center / 11px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) right center / 11px 3px no-repeat;
+}
+#marker:after {
+  transform: rotate(90deg);
+}
+#marker[data-kind='weak'] {
+  color: #ffb441;
+  width: 54px;
+  height: 54px;
+}
+#marker[data-kind='pulse'] {
+  color: #70fff4;
+}
+#marker[data-kind='warning'] {
+  color: #ff7649;
+}
+#marker[data-kind='kill'] {
+  color: #ff5732;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 0 3px #490c00);
+}
+#prompt {
+  top: 62%;
+  color: #ffe0a5;
+  font-weight: bold;
+}
+#prompt:not(:empty),
+#radio {
+  padding: 9px 18px;
+  background: #030b10bf;
+}
+#radio {
+  top: 89%;
+  line-height: 1.6;
+  font-size: clamp(14px, 1.18vw, 21px);
+  width: max-content;
+  max-width: 39%;
+}
+#radio small {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+}
+.life,
+.ammo {
+  bottom: 5%;
+  font-size: 17px;
+}
+.ammo {
+  text-align: right;
+}
+.life b,
+.ammo b {
+  font: 600 31px var(--mono);
+}
+.life span {
+  color: var(--teal);
+  font-size: 21px;
+}
+#cool,
+.ammo div {
+  margin-top: 5px;
+}
+#wound {
+  box-shadow: inset 0 0 150px #ff461e;
+  opacity: 0;
+}
+@media (max-width: 750px) {
+  .picture {
+    left: 0;
+    width: 100%;
+    background-position: 36% center;
+  }
+  #cover:before {
+    background: linear-gradient(0deg, #02090ef2 3%, transparent 71%, #02090e99);
+  }
+  main {
+    top: auto;
+    transform: none;
+    bottom: 19%;
+  }
+  .brand span,
+  .brand i,
+  .hint,
+  #wave {
+    display: none;
+  }
+  nav {
+    margin-top: 4vh;
+  }
+  #options {
+    gap: 4px;
+  }
+  .life,
+  .ammo {
+    font-size: 12px;
+  }
+  .life b,
+  .ammo b {
+    font-size: 22px;
+  }
+  .signal p {
+    font-size: 12px;
+  }
+  #radio {
+    top: 73%;
+    max-width: 82%;
+  }
+}
+@media (max-height: 550px) {
+  .signal {
+    display: none;
+  }
+  main {
+    bottom: auto;
+    top: 58%;
+    transform: translateY(-50%);
+  }
+  nav {
+    margin-top: 4vh;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .brand,
+  #options {
+    top: 2%;
+  }
+  #radio {
+    top: 73%;
+    font-size: 13px;
+  }
+  #prompt {
+    font-size: 13px;
+  }
+  .life b,
+  .ammo b {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wave i {
+    animation: none;
+  }
+}
+@media (max-height: 710px) {
+  #dialog {
+    padding: 12px 0;
+  }
+  .sheet {
+    padding: 8px 10px;
+  }
+  .sheet h2 {
+    margin: 6px 0 12px;
+    font-size: 28px;
+  }
+  .sheet p {
+    margin: 10px 0;
+    line-height: 1.58;
+    font-size: 15px;
+  }
+  .sheet .row {
+    padding: 7px 0;
+  }
+  .sheet button {
+    height: 44px;
+    margin-top: 9px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="wound"></div>
+      <div class="mission">
+        <small id="area">01　/　失联泵站</small>
+        <div id="objective"></div>
+        <div id="direction"></div>
+      </div>
+      <div class="hint">Tab　暂停 / 操作</div>
+      <div id="reticle"><i></i></div>
+      <div id="marker" aria-hidden="true"></div>
+      <div id="radio"><small>总部　//　07</small><span id="line"></span></div>
+      <div id="prompt"></div>
+      <div id="tip" hidden></div>
+      <div class="life">
+        <span>✚</span> <b id="life"></b>
+        <div id="cool"></div>
+      </div>
+      <div class="ammo">
+        <span id="tool"></span>　<b id="amount"></b>
+        <div>Q　切枪　 /　 右键　瞄准</div>
+      </div>
+    </div>
+    <div id="cover">
+      <div class="picture"></div>
+      <div class="brand">
+        <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.8">
+          <path d="M1 5 24 39 47 5M9 4 24 26 39 4M19 5l5 8 5-8" />
+        </svg>
+        深海救援局 <i></i> <span>第七小队</span>
+      </div>
+      <div id="options" hidden>
+        <button id="mute" title="音效开关"></button
+        ><button id="full" title="切换全屏">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg>
+        </button>
+      </div>
+      <main id="home">
+        <div class="chapter"><i></i> 失联泵站</div>
+        <h1>深渊回响</h1>
+        <div class="english">ABYSS ECHO</div>
+        <div id="loading" role="status" style="margin-top:6vh;color:var(--teal);font-size:16px;letter-spacing:.08em">
+ <span id="status">正在连接泵站…</span>
+ <div style="width:clamp(222px,19vw,358px);margin-top:14px;height:3px;background:#294344"><div id="meter" style="width:0;height:100%;background:var(--teal)"></div></div>
+ <button id="retry" hidden style="padding:14px 0">重新加载</button></div><nav hidden>
+          <button id="start" class="primary">
+            开始救援 <svg viewBox="0 0 28 24"><path d="m6 4 8 8-8 8m9-16 8 8-8 8" /></svg>
+          </button>
+          <button id="manual">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 5h20v14H2zM5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8" />
+            </svg>
+            操作指南
+          </button>
+        </nav>
+      </main>
+      <div class="signal">
+        <div id="wave"></div>
+        <div>
+          <small>CH. 07　 /　 接收中</small>
+          <p>“七号，泵站里还有两个人。带他们回来。”</p>
+        </div>
+      </div>
+    </div>
+    <div id="dialog" hidden></div>
+    <script>
+      ;(async function () {
+  const files = {"hall-e687c9ff9e70.png":2411401,"steel-6e8530e7239f.png":3108268,"works-e8d09658889a.png":3416338,"tile-46f3b4c43638.png":3665257,"resonator-439b3a3de422.glb":6440296,"worker-rigged-c6945819519e.glb":6711720,"shell-puppet-5343fec4ee20.glb":20280168}
+  const entry = "station-164e1df9d30e.js"
+  const status = document.getElementById('status')
+  const meter = document.getElementById('meter')
+  const retry = document.getElementById('retry')
+  const total = Object.values(files).reduce((a, b) => a + b, 0)
+  let loaded = 0
+  window.pumpAssets = {}
+  function update() {
+    const pct = Math.floor((loaded / total) * 100)
+    status.textContent = '载入泵站　' + pct + '%'
+    meter.style.width = pct + '%'
+  }
+  if (matchMedia('(pointer:coarse) and (hover:none)').matches) {
+    status.textContent = '请用电脑浏览器和键鼠打开试玩'
+    return
+  }
+  try {
+    update()
+    const script = document.createElement('link')
+    script.rel = 'preload'
+    script.as = 'script'
+    script.href = entry
+    document.head.append(script)
+    const controller = new AbortController()
+    await Promise.all(
+      Object.entries(files)
+        .map(async ([name, size]) => {
+          const response = await fetch(name, { signal: controller.signal })
+          if (!response.ok) throw Error(name)
+          const reader = response.body.getReader()
+          const bytes = new Uint8Array(size)
+          let offset = 0
+          for (;;) {
+            const { done, value } = await reader.read()
+            if (done) break
+            bytes.set(value, offset)
+            offset += value.length
+            loaded += value.length
+            update()
+          }
+          if (size !== offset) throw Error(name)
+          window.pumpAssets[name] = bytes
+        })
+        .map((p) =>
+          p.catch((e) => {
+            controller.abort()
+            throw e
+          })
+        )
+    )
+    status.textContent = '正在启动救援系统…'
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script')
+      s.src = entry
+      s.onload = () => (document.getElementById('start').onclick ? resolve() : reject(Error('startup')))
+      s.onerror = reject
+      document.body.append(s)
+    })
+    delete window.pumpAssets
+    document.getElementById('loading').hidden = true
+    document.querySelector('nav').hidden = false
+    document.getElementById('options').hidden = false
+  } catch (e) {
+    console.error(e)
+    status.textContent = '加载中断，请检查网络后重试'
+    retry.hidden = false
+    retry.onclick = () => location.reload()
+  }
+})()
+
+    </script>
+  </body>
+</html>
