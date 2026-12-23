@@ -578,12 +578,142 @@ nav {
   }
 }
 
+/* Rescue training is limited to the first shell. */
+#guide {
+  left: 0;
+  top: 0;
+  color: #ffbe5c;
+  --sign: 1;
+  width: 0;
+  height: 0;
+}
+#guide[data-stage='save'] {
+  color: #6effe1;
+}
+#guide i {
+  position: absolute;
+  left: -23px;
+  top: -23px;
+  width: 46px;
+  height: 46px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #09131085,
+    inset 0 0 12px #06131055;
+  mask-image: conic-gradient(
+    transparent 20deg,
+    black 21deg 69deg,
+    transparent 70deg 110deg,
+    black 111deg 159deg,
+    transparent 160deg 200deg,
+    black 201deg 249deg,
+    transparent 250deg 290deg,
+    black 291deg 339deg,
+    transparent 340deg
+  );
+}
+#guide span {
+  position: absolute;
+  left: 52px;
+  top: -49px;
+  padding: 5px 10px;
+  border-left: 2px solid currentColor;
+  white-space: nowrap;
+  font-weight: bold;
+  background: linear-gradient(90deg, #031011ef, #031011b5);
+  font-size: clamp(13px, 1.1vw, 18px);
+}
+#guide span:before {
+  content: '';
+  position: absolute;
+  left: -39px;
+  top: 50%;
+  width: 38px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transform: rotate(-35deg);
+}
+#guide.left span {
+  left: auto;
+  right: 52px;
+  border-left: 0;
+  border-right: 2px solid currentColor;
+}
+#guide.left span:before {
+  left: auto;
+  right: -39px;
+  transform-origin: left;
+  transform: rotate(35deg);
+}
+#lesson {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  padding: 8px 15px;
+  white-space: nowrap;
+  background: #051112cc;
+  color: #abb9b9;
+  font-size: clamp(13px, 1.07vw, 17px);
+}
+#lesson em {
+  color: #7f8d86;
+  font-style: normal;
+}
+#lesson[data-step='1'] b:nth-of-type(1),
+#lesson[data-step='3'] b:nth-of-type(3) {
+  color: var(--gold);
+}
+#lesson[data-step='2'] b:nth-of-type(2) {
+  color: var(--teal);
+}
+#lesson:not([hidden]) ~ #radio {
+  top: 79%;
+}
+#transit {
+  inset: 0;
+  z-index: 4;
+  background: #02090b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  letter-spacing: 0.28em;
+}
+#transit small {
+  color: var(--teal);
+}
+#transit strong {
+  font-size: clamp(26px, 3vw, 48px);
+}
+@media (max-width: 980px) {
+  #lesson {
+    bottom: 14%;
+  }
+  #lesson:not([hidden]) ~ #radio {
+    top: 73%;
+  }
+}
+@media (max-height: 510px) {
+  #lesson {
+    display: none;
+  }
+}
+
     </style>
   </head>
   <body>
     <canvas id="view"></canvas>
     <div id="hud" hidden>
       <div id="wound"></div>
+      <div id="guide" hidden><i></i><span></span></div>
+      <div id="lesson" hidden><b>① 左轮破囊</b><em>›</em><b>② 换枪救人</b><em>›</em><b>③ 清理空壳</b></div>
+      <div id="transit" hidden><small>深海救援局　 /　 B2</small><strong>隔离病区</strong></div>
       <div class="mission">
         <small id="area">01　/　失联泵站</small>
         <div id="objective"></div>
@@ -641,15 +771,15 @@ nav {
         <div id="wave"></div>
         <div>
           <small>CH. 07　 /　 接收中</small>
-          <p>“七号，泵站里还有两个人。带他们回来。”</p>
+          <p>“七号，四个人被困在怪物体内。把他们带回来。”</p>
         </div>
       </div>
     </div>
     <div id="dialog" hidden></div>
     <script>
       ;(async function () {
-  const files = {"hall-e687c9ff9e70.png":2411401,"steel-6e8530e7239f.png":3108268,"works-e8d09658889a.png":3416338,"tile-46f3b4c43638.png":3665257,"resonator-439b3a3de422.glb":6440296,"worker-rigged-c6945819519e.glb":6711720,"shell-puppet-5343fec4ee20.glb":20280168}
-  const entry = "station-164e1df9d30e.js"
+  const files = {"hall-e687c9ff9e70.png":2411401,"steel-6e8530e7239f.png":3108268,"tile-46f3b4c43638.png":3665257,"works-e8d09658889a.png":3416338,"resonator-439b3a3de422.glb":6440296,"worker-rigged-c6945819519e.glb":6711720,"shell-puppet-5343fec4ee20.glb":20280168}
+  const entry = "station-dbd587b35e7d.js"
   const status = document.getElementById('status')
   const meter = document.getElementById('meter')
   const retry = document.getElementById('retry')
