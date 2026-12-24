@@ -704,6 +704,802 @@ nav {
     display: none;
   }
 }
+#prologue {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--open, 1);
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    transparent 32%,
+    rgba(0, 7, 8, 0.22) 68%,
+    rgba(0, 4, 5, 0.86)
+  );
+}
+#prologue::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, black 7.7%, transparent 7.8% 92.2%, black 92.3%);
+}
+#blink {
+  position: absolute;
+  inset: 0;
+  background: black;
+}
+#monitor,
+.skip,
+#prologue small {
+  font: 600 clamp(11px, 1vw, 18px) var(--mono);
+  letter-spacing: 0.13em;
+}
+#monitor,
+.skip {
+  position: absolute;
+  color: #f5f4ebac;
+  text-shadow: 0 2px 5px #000;
+}
+#monitor {
+  top: 12%;
+  left: 4.7%;
+}
+#monitor span::before {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: #ed603b;
+  margin-right: 0.66em;
+}
+#vitals {
+  color: #8edacf;
+}
+.skip {
+  bottom: 2.6%;
+  right: 4%;
+  z-index: 1;
+  opacity: 0.73;
+}
+.voice {
+  position: absolute;
+  bottom: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 86%;
+  padding: 1.2em 3em;
+  background: radial-gradient(ellipse, #02090cbb, transparent 72%);
+  text-shadow:
+    0 2px 4px #000,
+    0 0 8px #000;
+}
+#channel {
+  display: block;
+  color: #83e4d5;
+  margin-bottom: 0.5em;
+}
+#spoken {
+  color: #faf0da;
+  font-size: clamp(16px, 1.55vw, 31px);
+  letter-spacing: 0.095em;
+  font-weight: 500;
+}
+/* Salvage bureau schematics. A shared coordinate system for helmet and console. */
+.baseLink {
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  padding: 6px 0;
+  gap: 14px;
+}
+.baseLink::before {
+  content: '✚';
+  width: 24px;
+  color: var(--teal);
+}
+#mini {
+  top: 10%;
+  right: 3.4%;
+  width: clamp(98px, 10.4vw, 186px);
+  text-align: right;
+}
+.sonar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+#mini .sonar {
+  aspect-ratio: 1.32;
+  height: auto;
+  background: #01101496;
+  border: 1px solid #9dd6cb38;
+  box-shadow: inset 0 0 25px #06111488;
+}
+#mini small {
+  display: block;
+  font: 600 12px var(--mono);
+  color: #d7ebe5;
+  margin-top: 6px;
+}
+#skill {
+  margin-bottom: 7px;
+  color: var(--teal);
+  font: 600 clamp(12px, 1vw, 17px) var(--mono);
+  letter-spacing: 0.06em;
+}
+.pipes {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  stroke: #547070;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.pipes line {
+  vector-effect: non-scaling-stroke;
+}
+.pipes .power {
+  stroke: #86c6b7;
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.station {
+  position: absolute;
+  display: flex;
+  transform: translate(-50%, -50%);
+  background: #0a1e22;
+  color: #80989c;
+  border: 1px solid #526868;
+}
+#mini .station {
+  width: 12%;
+  height: 12%;
+}
+.station.done {
+  color: #87c8bb;
+  border-color: #699d94;
+  background: #254c4a;
+}
+.station.next {
+  color: var(--gold);
+  border-color: #cd9550;
+  background: #302921;
+}
+.station.here {
+  background: var(--teal);
+  color: #061c1e;
+  border-color: #b6fdf2;
+  box-shadow: 0 0 18px #72e4db42;
+}
+#mini .here:after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #052832;
+  margin: auto;
+}
+#mini .next {
+  background: #c68a44;
+}
+#mini [data-room='boss'] {
+  border-color: #e87d5d;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 10%;
+}
+#dialog:has(.console) {
+  background: radial-gradient(ellipse at 33% 42%, #163c42bd, #030c10ed 69%);
+  backdrop-filter: blur(14px);
+}
+.console {
+  width: min(1080px, 92vw);
+  font-size: clamp(13px, 1.04vw, 17px);
+  padding: 8px 0;
+  color: #f2eee2;
+}
+.console header,
+.console footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.console h2 {
+  font:
+    900 clamp(26px, 3vw, 48px) STZhongsong,
+    SimSun,
+    serif;
+  letter-spacing: 0.1em;
+  margin: 9px 0 0;
+}
+.console h3 {
+  font-size: clamp(22px, 2.1vw, 36px);
+  margin: 10px 0;
+  letter-spacing: 0.1em;
+}
+.console small {
+  font: 600 0.88em var(--mono);
+  letter-spacing: 0.19em;
+  color: var(--teal);
+}
+.console strong,
+.console b {
+  color: var(--gold);
+}
+.console .resources {
+  font: 500 1em var(--mono);
+  color: #b3c8c8;
+}
+.resources b {
+  font-size: 1.24em;
+}
+.console p {
+  color: #c3d1cc;
+  line-height: 1.75;
+  margin: 8px 0 17px;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  margin: 2.8vh 0;
+  border-block: 1px solid #82bdba5e;
+  min-height: clamp(358px, 53vh, 540px);
+}
+.gridmap {
+  position: relative;
+  background-color: #081c2196;
+  background-image:
+    linear-gradient(#70d5cd0c 1px, transparent 1px), linear-gradient(90deg, #70d5cd0c 1px, transparent 1px),
+    radial-gradient(ellipse at 50%, #21626440, transparent);
+  background-size:
+    19px 19px,
+    19px 19px,
+    100% 100%;
+}
+.gridmap {
+  padding: 14px 12px 44px;
+}
+.gridmap .station {
+  width: 17%;
+  height: 15.6%;
+  gap: 4px;
+  flex-direction: column;
+  font-size: 0.89em;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 90% 100%, 0 100%);
+}
+.gridmap .station svg {
+  width: 21px;
+  height: 21px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.gridmap .station.done:after {
+  content: '✓';
+  position: absolute;
+  right: 5px;
+  top: 2px;
+}
+.gridmap .station.chosen,
+.gridmap .station:hover,
+.gridmap .station:focus-visible {
+  color: #131913;
+  background: #ffbd69;
+}
+.gridmap .station.here:before {
+  content: '◉';
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  font-size: 10px;
+}
+.legend {
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 0.85em;
+  color: #97b8b7;
+}
+.atlas aside {
+  padding: clamp(17px, 2.6vw, 40px);
+  align-self: center;
+}
+.console .primary {
+  width: auto;
+  min-width: 180px;
+  height: 49px;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  padding: 0 22px;
+}
+.console aside .primary {
+  margin-top: 14px;
+}
+.organ {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid #84baba38;
+  gap: 15px;
+  color: #bed0cc;
+  font-size: 0.92em;
+  line-height: 1.55;
+}
+.organ strong {
+  font-size: 1.15em;
+  display: block;
+  margin-bottom: 2px;
+}
+.organ i {
+  color: #74d6cb;
+  font: 500 16px var(--mono);
+  width: 25px;
+  text-align: center;
+}
+.organ:not(:disabled):hover,
+.organ:focus-visible {
+  background: #b7fcff0d;
+  transform: translateX(4px);
+}
+.organ:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.loadout {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #adc3bf;
+  font-size: 0.95em;
+}
+.loadout span {
+  border-left: 2px solid var(--teal);
+  padding-left: 9px;
+  color: #fff;
+}
+.console .plain {
+  padding: 11px 17px;
+  border: 1px solid #98b6b34a;
+  font-size: 1em;
+}
+@media (max-width: 780px) {
+  .atlas {
+    grid-template-columns: 1fr;
+  }
+  .gridmap {
+    height: 325px;
+    padding-inline: 0;
+  }
+  .gridmap .station {
+    font-size: 11px;
+    width: 19%;
+  }
+  .gridmap .station svg {
+    width: 16px;
+    height: 16px;
+  }
+  .console footer {
+    padding-bottom: 20px;
+  }
+  #mini {
+    top: 4%;
+  }
+}
+@media (max-height: 620px) {
+  .baseLink {
+    padding: 0;
+  }
+  nav {
+    gap: 1vh;
+  }
+  #mini {
+    width: 100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console button {
+    transition: none;
+  }
+}
+
+#dialog:has(.infirmary) {
+  padding: 0;
+  background: #010809;
+  backdrop-filter: none;
+  display: block;
+}
+.infirmary {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  overflow: hidden;
+  color: #f2eade;
+  --brass: #ffc378;
+  --type: STZhongsong, SimSun, 'Songti SC', serif;
+  --wash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.28 .68' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.2'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.2'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h180v96H0z'/%3E%3C/svg%3E");
+}
+.recovery {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1672/941;
+  z-index: -3;
+  mask-image: linear-gradient(90deg, black 77%, transparent);
+}
+.recovery img,
+.recovery svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.recovery svg {
+  stroke: #ffbf69;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px #ffa329) drop-shadow(0 0 15px #ff8342);
+  mix-blend-mode: screen;
+}
+.recovery path {
+  opacity: 0;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  transition:
+    opacity 0.35s,
+    stroke-dashoffset 0.65s;
+}
+.recovery .lit {
+  opacity: 0.86;
+  stroke-dashoffset: 0;
+}
+.breath,
+.infirmary:before,
+.infirmary:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  z-index: -1;
+}
+.infirmary:before {
+  background:
+    linear-gradient(90deg, transparent 38%, #02100f35 52%, #020b0be0 73%, #01080777 100%),
+    linear-gradient(0deg, #000a0aff, transparent 36%, transparent 83%, #03090545);
+}
+.infirmary:after {
+  background: var(--wash);
+  opacity: 0.065;
+  mix-blend-mode: screen;
+}
+.breath {
+  background:
+    radial-gradient(ellipse at 43% 26%, #77fcfa23, transparent 31%),
+    radial-gradient(ellipse at 7% 13%, #ffa22842, transparent 16%);
+  animation: medGlow 6s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+@keyframes medGlow {
+  0%,
+  11% {
+    opacity: 0.32;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  14% {
+    opacity: 0.37;
+  }
+  80%,
+  100% {
+    opacity: 0.92;
+  }
+}
+.medMenu {
+  position: absolute;
+  left: 62%;
+  width: 31%;
+  top: 49%;
+  transform: translateY(-50%);
+  font-size: clamp(12px, min(1.14vw, 2.12vh), 23px);
+  text-shadow: 0 2px 8px #000;
+}
+.medStation,
+.medNote div {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  color: #94d9cb;
+  font-size: 0.91em;
+}
+.medStation i {
+  height: 0.78em;
+  width: 2.7em;
+  display: block;
+  background: repeating-linear-gradient(-60deg, transparent 0 4px, currentColor 4px 7px);
+}
+.medMenu h2 {
+  font: 900 3.55em/1.23 var(--type);
+  letter-spacing: 0.105em;
+  color: #fff3d9;
+  margin: 0.17em 0 0.43em;
+  text-shadow: 0 2px 14px #000;
+  -webkit-text-stroke: 0.009em currentColor;
+}
+.medStats {
+  display: flex;
+  align-items: baseline;
+  letter-spacing: 0.1em;
+  color: #c1cbc0;
+}
+.medStats b {
+  font: 600 1.55em var(--mono);
+  color: var(--brass);
+}
+.medStats span {
+  margin-left: auto;
+}
+.medStats em {
+  white-space: nowrap;
+  font: 600 1.1em var(--mono);
+  color: #92dfc9;
+  letter-spacing: 0.04em;
+  margin-left: 0.52em;
+}
+.choices {
+  margin: 1.35em 0 0.85em;
+  position: relative;
+}
+.choices:before,
+.choices:after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, #dcc89485, #d1b08030 78%, transparent);
+}
+button[data-learn] {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 1.15em 0;
+  gap: 1.15em;
+  position: relative;
+  line-height: 1.1;
+  min-height: 5.7em;
+}
+button[data-learn][aria-disabled='true'] {
+  cursor: default;
+}
+button[data-learn]:before {
+  content: '';
+  position: absolute;
+  inset: 0 -1.8em;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent, #e8922920 10%, #ffc25512 74%, transparent);
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+button[data-learn]:is(:hover, :focus-visible):before {
+  opacity: 1;
+}
+button[data-learn] svg {
+  width: 3.35em;
+  height: 3.35em;
+  color: #ebb77c;
+  stroke-width: 1.55;
+  filter: drop-shadow(0 1px 2px black);
+}
+.technique strong {
+  font: 900 1.53em var(--type);
+  letter-spacing: 0.17em;
+}
+.technique small {
+  display: block;
+  color: #c4ccc1;
+  font-size: 0.96em;
+  margin-top: 0.45em;
+  letter-spacing: 0.045em;
+}
+.rank {
+  margin-left: auto;
+  text-align: center;
+  color: #dfd7bc;
+  font: 500 1em var(--mono);
+}
+.rank i {
+  display: flex;
+  gap: 0.36em;
+  transform: skewX(-24deg);
+  margin-top: 0.4em;
+}
+.rank u {
+  height: 0.4em;
+  width: 1.16em;
+  background: #52615c;
+}
+.rank .set {
+  background: #ffd28a;
+  box-shadow: 0 0 7px #ffbf5160;
+}
+.cross {
+  width: 1em;
+  font: bold 1.35em var(--mono);
+  color: var(--brass);
+}
+.medCost {
+  font-size: 0.91em;
+  color: #a5c5bd;
+  letter-spacing: 0.04em;
+  line-height: 1.65;
+  min-height: 1.65em;
+}
+#depart {
+  background: var(--wash), linear-gradient(92deg, #ffcf87, #e69239);
+  background-blend-mode: multiply;
+  color: #211807;
+  font: 900 1.41em var(--type);
+  letter-spacing: 0.17em;
+  justify-content: space-between;
+  width: 80%;
+  height: 2.75em;
+  padding: 0 1.36em;
+  margin-top: 1.7em;
+  clip-path: polygon(0 1%, 33% 0, 35% 2%, 100% 0, 100% 75%, 96% 99%, 58% 98%, 56% 100%, 0 98%);
+  transition: filter 0.2s;
+}
+#depart svg {
+  width: 2.25em;
+  height: 1.45em;
+  transition: transform 0.25s;
+}
+#depart:is(:hover, :focus-visible) {
+  filter: brightness(1.2);
+}
+#depart:is(:hover, :focus-visible) svg {
+  transform: translateX(0.35em);
+}
+.medNote,
+#homeBase,
+.unsaved {
+  position: absolute;
+  left: 5.4%;
+  font-size: clamp(12px, min(1.14vw, 2vh), 21px);
+  text-shadow: 0 1px 6px black;
+}
+.medNote {
+  bottom: 14%;
+}
+.medNote svg {
+  width: 7em;
+  height: 1.7em;
+  filter: drop-shadow(0 0 6px #69e7ce8c);
+}
+.medNote path + path {
+  stroke: var(--brass);
+}
+.medNote p {
+  margin: 0.65em 0 0;
+  font: 600 1.46em/1.6 var(--type);
+  letter-spacing: 0.08em;
+}
+#homeBase {
+  padding: 0;
+  bottom: 5.7%;
+  color: #d7daca;
+  gap: 0.7em;
+}
+#homeBase:hover {
+  color: var(--brass);
+}
+#homeBase kbd {
+  font: 500 0.9em var(--mono);
+  padding: 0.1em 0.44em;
+  border: 1px solid #bec6b78f;
+}
+.unsaved {
+  bottom: 2%;
+  color: #ffd48b;
+}
+@media (min-aspect-ratio: 19/10) {
+  .recovery {
+    left: calc(35vw - 62vh);
+    mask-image: linear-gradient(90deg, transparent, black 14%, black 80%, transparent);
+  }
+  .medMenu {
+    width: min(31%, 64vh);
+  }
+}
+@media (max-aspect-ratio: 16/10) {
+  .recovery {
+    left: calc(30vw - 53vh);
+  }
+  .medMenu {
+    left: 56%;
+    width: 39%;
+  }
+  .infirmary:before {
+    background:
+      linear-gradient(90deg, transparent 25%, #020a09e8 59%), linear-gradient(0deg, #010809, transparent 42%);
+  }
+}
+@media (max-width: 900px) {
+  button[data-learn] {
+    gap: 0.66em;
+    min-height: 5em;
+    padding: 0.85em 0;
+  }
+  .technique small {
+    letter-spacing: 0;
+  }
+  #depart {
+    margin-top: 1em;
+  }
+  .cross {
+    width: 0.7em;
+  }
+  .medMenu h2 {
+    font-size: 2.8em;
+  }
+}
+@media (max-aspect-ratio: 11/10), (max-width: 740px) {
+  .infirmary {
+    min-height: 650px;
+  }
+  .recovery {
+    left: 0;
+    height: auto;
+    width: 100%;
+    mask-image: linear-gradient(black 15%, transparent 90%);
+  }
+  .medMenu {
+    top: auto;
+    transform: none;
+    bottom: 9%;
+    left: 10%;
+    width: 80%;
+    font-size: clamp(12px, 1.8vh, 18px);
+  }
+  .medNote {
+    display: none;
+  }
+  #homeBase {
+    bottom: 3%;
+    left: 10%;
+  }
+  .medMenu h2 {
+    font-size: 2.6em;
+  }
+  button[data-learn] {
+    min-height: 5em;
+    padding: 0.69em 0;
+  }
+  .infirmary:before {
+    background: linear-gradient(0deg, #010905 52%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .breath {
+    animation: none;
+  }
+  .recovery path {
+    transition: none;
+  }
+}
 
     </style>
   </head>
@@ -713,12 +1509,13 @@ nav {
       <div id="wound"></div>
       <div id="guide" hidden><i></i><span></span></div>
       <div id="lesson" hidden><b>① 左轮破囊</b><em>›</em><b>② 换枪救人</b><em>›</em><b>③ 清理空壳</b></div>
-      <div id="transit" hidden><small>深海救援局　 /　 B2</small><strong>隔离病区</strong></div>
+      <div id="transit" hidden><small>深海救援局　 /　 F1</small><strong>隔离病区</strong></div>
       <div class="mission">
         <small id="area">01　/　失联泵站</small>
         <div id="objective"></div>
         <div id="direction"></div>
       </div>
+      <div id="mini"></div>
       <div class="hint">Tab　暂停 / 操作</div>
       <div id="reticle"><i></i></div>
       <div id="marker" aria-hidden="true"></div>
@@ -726,6 +1523,7 @@ nav {
       <div id="prompt"></div>
       <div id="tip" hidden></div>
       <div class="life">
+        <div id="skill"></div>
         <span>✚</span> <b id="life"></b>
         <div id="cool"></div>
       </div>
@@ -733,6 +1531,12 @@ nav {
         <span id="tool"></span>　<b id="amount"></b>
         <div>Q　切枪　 /　 右键　瞄准</div>
       </div>
+    </div>
+    <div id="prologue" hidden>
+      <div id="blink"></div>
+      <div id="monitor"><span>REC</span>　07　/　头盔记录　　<b id="vitals"></b></div>
+      <div class="voice" hidden><small id="channel"></small><span id="spoken"></span></div>
+      <div class="skip">空格　跳过</div>
     </div>
     <div id="cover">
       <div class="picture"></div>
@@ -759,6 +1563,7 @@ nav {
           <button id="start" class="primary">
             开始救援 <svg viewBox="0 0 28 24"><path d="m6 4 8 8-8 8m9-16 8 8-8 8" /></svg>
           </button>
+          <button id="base" class="baseLink">总部休整</button>
           <button id="manual">
             <svg viewBox="0 0 24 24">
               <path d="M2 5h20v14H2zM5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8" />
@@ -778,8 +1583,8 @@ nav {
     <div id="dialog" hidden></div>
     <script>
       ;(async function () {
-  const files = {"hall-e687c9ff9e70.png":2411401,"steel-6e8530e7239f.png":3108268,"tile-46f3b4c43638.png":3665257,"works-e8d09658889a.png":3416338,"resonator-439b3a3de422.glb":6440296,"worker-rigged-c6945819519e.glb":6711720,"shell-puppet-5343fec4ee20.glb":20280168}
-  const entry = "station-dbd587b35e7d.js"
+  const files = {"infirmary-5405cb7cb2ab.png":2005437,"hall-e687c9ff9e70.png":2411401,"works-e8d09658889a.png":3416338,"steel-6e8530e7239f.png":3108268,"tile-46f3b4c43638.png":3665257,"worker-rigged-c6945819519e.glb":6711720,"resonator-439b3a3de422.glb":6440296,"shell-puppet-5343fec4ee20.glb":20280168}
+  const entry = "station-a51c8276da43.js"
   const status = document.getElementById('status')
   const meter = document.getElementById('meter')
   const retry = document.getElementById('retry')
