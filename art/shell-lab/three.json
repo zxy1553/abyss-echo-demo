@@ -1,0 +1,28 @@
+{
+  "views": [
+    "front",
+    "left",
+    "back"
+  ],
+  "seed": 12345,
+  "steps": 50,
+  "resolution": 384,
+  "seconds": 62.41,
+  "peak_allocated_MiB": 5732,
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "vertices": 1035868,
+  "faces": 4153738,
+  "watertight": false,
+  "bounds": [
+    [
+      -0.7734912633895874,
+      -1.0013599395751953,
+      -0.8141332864761353
+    ],
+    [
+      0.7701456546783447,
+      0.9954942464828491,
+      0.8217574954032898
+    ]
+  ]
+}
