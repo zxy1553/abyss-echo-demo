@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src data: blob:; img-src data: blob:; script-src 'unsafe-inline' 'unsafe-eval' blob:; object-src 'none'; base-uri 'none'">
+  <title>深渊回响 · GLB 动作预览</title>
+  <style>
+    body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: #0b1114; color: #e2e8e3; font: 14px system-ui }
+    header { padding: 14px 22px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid #283b40 }
+    strong { font-size: 15px; letter-spacing: .08em; color: #8edbd0 }
+    select, button { padding: 7px 12px; border: 1px solid #415759; background: #162428; color: inherit; font: inherit; cursor: pointer }
+    output { color: #b4c2c5; overflow-wrap: anywhere }
+    button { margin-left: auto; border-color: #89c3bc }
+    babylon-viewer { flex: 1; width: 100%; min-height: 0; background: radial-gradient(ellipse at 50% 43%,#364449,#171f22 62%,#0b1114) }
+  </style>
+  <header>
+    <strong>深渊回响　/　资产预览</strong>
+    <select aria-label="已载入的模型"></select>
+    <output aria-live="polite">正在载入…</output>
+    <button disabled>打开本地 GLB</button>
+    <input hidden type="file" accept=".glb">
+  </header>
+  <babylon-viewer id="view" engine="WebGL" animation-auto-play></babylon-viewer>
+  <script>/*viewer*/</script>
+  <script>
+    const assets = [] /*models*/
+    const stage = document.querySelector('babylon-viewer')
+    const menu = document.querySelector('select')
+    const summary = document.querySelector('output')
+    const input = document.querySelector('input')
+    const openFile = document.querySelector('button')
+    assets.forEach(([name]) => menu.add(new Option(name)))
+    async function show() {
+      const [name, data] = assets[menu.selectedIndex]
+      menu.disabled = openFile.disabled = true
+      summary.textContent = '载入中…'
+      try {
+        const file = typeof data === 'string'
+          ? new File([Uint8Array.from(atob(data), c => c.charCodeAt(0))], name)
+          : data
+        const {viewer,scene} = stage.viewerDetails
+        await viewer.loadModel(file, {pluginExtension: '.glb'})
+        const clips = viewer.animations
+        summary.textContent = scene.skeletons.length + ' 套骨架　·　' + clips.length + ' 段动画　' + clips.join(' / ')
+      } catch (error) {
+        summary.textContent = '载入失败，请检查 GLB 是否完整并内嵌贴图'
+        console.error(error)
+      } finally {
+        menu.disabled = openFile.disabled = false
+      }
+    }
+    menu.onchange = show
+    openFile.onclick = () => input.click()
+    input.onchange = () => {
+      const file = input.files[0]
+      if (!file) return
+      assets.push([file.name,file])
+      menu.add(new Option(file.name))
+      menu.selectedIndex = assets.length - 1
+      input.value = ''
+      show()
+    }
+    if (stage.viewerDetails) show()
+    else stage.addEventListener('viewerready', show, {once:true})
+  </script>
+</html>

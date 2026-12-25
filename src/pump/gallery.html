@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>深渊回响 · 泵站档案</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: #f3e7ce;
+      font:
+        15px 'Microsoft YaHei',
+        sans-serif;
+      background: radial-gradient(ellipse at 50% 44%, #345558, #102329 54%, #071319);
+    }
+    body:before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(#91d2cc23 1px, transparent 1px) 0 0/18px 18px;
+    }
+    canvas {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      outline: none;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    header,
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 5vh 4vw;
+      pointer-events: none;
+    }
+    header {
+      top: 0;
+      background: linear-gradient(#04101399, transparent);
+    }
+    footer {
+      bottom: 0;
+      align-items: flex-end;
+      background: linear-gradient(transparent, #041013c9);
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      padding: 10px 17px;
+      border: 1px solid #a4d8d538;
+      background: #0b1f23d9;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    button:hover,
+    button:focus-visible {
+      border-color: #7fdbd0;
+    }
+    nav,
+    aside {
+      display: flex;
+      gap: 5px;
+    }
+    nav button[aria-pressed='true'] {
+      background: #8eebd8;
+      color: #09262a;
+      font-weight: bold;
+    }
+    small {
+      color: #90ead7;
+      letter-spacing: 0.18em;
+      font-weight: 600;
+    }
+    b {
+      color: #ffb267;
+      margin-left: 18px;
+      font-family: monospace;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 52px);
+      margin: 12px 0 8px;
+      letter-spacing: 0.08em;
+    }
+    p {
+      color: #bed0cd;
+      font-size: 13px;
+      margin: 0;
+    }
+    @media (max-width: 860px) {
+      footer,
+      header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+      header {
+        text-align: center;
+      }
+      button {
+        font-size: 13px;
+        padding: 7px 10px;
+      }
+    }
+  </style>
+  <body>
+    <canvas id="view"></canvas>
+    <header>
+      <div>
+        <small>深渊回响　/　泵站档案</small><b id="item"></b>
+        <h1 id="title"></h1>
+        <p id="details"></p>
+      </div>
+      <aside>
+        <button id="action"></button><button id="pause">暂停动作</button><button id="reset">重置视角</button>
+      </aside>
+    </header>
+    <footer>
+      <nav><button>工人</button><button>左轮</button><button>共振仪</button><button>泵站</button></nav>
+      <p>拖动查看　·　滚轮缩放</p>
+    </footer>
+    <script>
+      /*game*/
+    </script>
+  </body>
+</html>

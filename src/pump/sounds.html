@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>失联泵站 · 音效试听</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: radial-gradient(ellipse at 20% 0%, #122d30, transparent 66%), #080e11;
+      color: #e9e3d4;
+      font:
+        15px/1.5 'Microsoft YaHei',
+        sans-serif;
+      margin: 0;
+    }
+    main {
+      width: min(1140px, 91%);
+      margin: 4vh auto 7vh;
+    }
+    header,
+    footer,
+    section,
+    h2,
+    button {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 36px);
+      margin: 5px 0 0;
+      letter-spacing: 0.06em;
+    }
+    small,
+    b,
+    em {
+      font:
+        600 12px Consolas,
+        monospace;
+      letter-spacing: 0.11em;
+      color: #83d6c8;
+    }
+    section {
+      align-items: stretch;
+      gap: 22px;
+      margin: 30px 0;
+    }
+    article {
+      flex: 1;
+    }
+    h2 {
+      font-size: 15px;
+      color: #a9c4c1;
+      margin: 0 0 13px;
+      letter-spacing: 0.1em;
+    }
+    h2:after {
+      content: '';
+      height: 1px;
+      background: #304346;
+      flex: 1;
+    }
+    button {
+      height: clamp(39px, 5.55vh, 54px);
+      border: 1px solid #32474a;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #122023;
+      color: inherit;
+      font: inherit;
+      padding: 0 16px;
+      min-width: 0;
+    }
+    article button {
+      width: 100%;
+      margin: 5px 0;
+      gap: 12px;
+      text-align: left;
+    }
+    button:hover,
+    button:focus-visible {
+      border-color: #87d7c9;
+      background: #1d3536;
+    }
+    button[aria-pressed='true'] {
+      background: #342a1f;
+      color: #ffc075;
+      border-color: #dc9756;
+    }
+    button:before {
+      content: '';
+      border: 5px solid transparent;
+      border-left: 8px solid currentColor;
+      border-right: none;
+      opacity: 0.7;
+    }
+    #stop:before {
+      border: 0;
+      width: 9px;
+      height: 9px;
+      background: currentColor;
+    }
+    #stop {
+      height: 40px;
+    }
+    canvas {
+      width: 31%;
+      height: 29px;
+      opacity: 0.72;
+      margin-left: auto;
+      min-width: 0;
+    }
+    em {
+      font-size: 11px;
+      letter-spacing: 0;
+      color: #8da9a7;
+    }
+    output {
+      color: #ffc075;
+      font-size: 14px;
+    }
+    footer {
+      font-size: 13px;
+      color: #93aba9;
+      border-top: 1px solid #2e4244;
+      padding: 16px 0;
+    }
+    @media (max-width: 900px) {
+      section {
+        display: block;
+      }
+      article {
+        margin-bottom: 24px;
+      }
+      canvas {
+        width: 39%;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        background: #0a1619;
+        z-index: 2;
+        padding: 12px;
+      }
+      main {
+        margin-top: 0;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>07　／　失联泵站</small>
+        <h1>音效试听</h1>
+      </div>
+      <button id="stop">停止播放</button>
+    </header>
+    <section></section>
+    <footer><span>点击试听，再次点击可听同类变体。按 Esc 停止。</span><output></output></footer>
+  </main>
+  <script>
+    /*game*/
+  </script>
+</html>

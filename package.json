@@ -1,0 +1,33 @@
+{
+  "name": "abyss-echo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "art:review": "node tools/review-assets.mjs",
+    "build": "tsc --noEmit && node build.mjs",
+    "dev": "node build.mjs --serve",
+    "build:pages": "node tools/build-pages.mjs",
+    "test:pages": "node tests/pages.mjs",
+    "test:browser": "node tests/pump.mjs && node tests/pump-flow.mjs",
+    "test:floor": "node tests/floor-ui.mjs && node tests/infirmary.mjs",
+    "test:gallery": "node tests/gallery.mjs",
+    "test:legacy": "node tests/browser.mjs --play && node tests/flow.mjs && node tests/flow.mjs --balanced",
+    "format": "prettier --write src tests build.mjs",
+    "test": "node --experimental-transform-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "8.32.0",
+    "cannon-es": "0.20.0"
+  },
+  "devDependencies": {
+    "@babylonjs/loaders": "8.32.0",
+    "@babylonjs/viewer": "8.32.0",
+    "babylonjs-gltf2interface": "8.32.0",
+    "esbuild": "0.25.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright-core": "1.52.0",
+    "prettier": "3.5.3",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深渊回响 · 泵站光照与口器对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e11;color:#e2dfd5;font:15px "Microsoft YaHei",sans-serif}
+main{max-width:min(95vw,148vh,1440px);margin:4vh auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:20px;letter-spacing:.06em}button{background:#122126;color:inherit;border:1px solid #314144;padding:9px 16px;cursor:pointer;font:inherit}button[aria-pressed=true]{color:#0d2525;background:#92cfbf}figure{position:relative;aspect-ratio:1366/768;overflow:hidden;margin:14px 0;--split:37%}img,input{position:absolute;inset:0;width:100%;height:100%;margin:0}#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}input{opacity:0;cursor:ew-resize;touch-action:none}figure:focus-within{outline:1px solid #7cc7bc}b{position:absolute;left:var(--split);top:0;height:100%;border-left:2px solid #f0dda6;pointer-events:none}b:after{content:'‹  ›';position:absolute;top:50%;white-space:pre;transform:translate(-54%,-50%);color:#102124;font-size:17px;padding:5px 7px;border-radius:50%;background:#f0dda6}footer{font-size:14px;color:#93b7b9}
+</style>
+<main><header><h1>失联泵站　/　光照与口器对照</h1><nav>
+<button data-id="pump">闭壳</button>
+<button data-id="device">求救</button>
+<button data-id="freed" aria-pressed="true">脱离</button>
+</nav></header>
+<figure><img id="after" alt="新版实机" src="play-freed.png"><img id="before" alt="上一版实机" src="before-freed.png"><b></b><input type="range" aria-label="旧版所占比例" min="0" max="100" value="37"></figure>
+<footer><span>左侧　旧版</span><span>拖动分界线，或用左右键对比</span><span>新版　右侧</span></footer></main>
+<script>
+const slider=document.querySelector('input'),tabs=document.querySelectorAll('button')
+slider.oninput=()=>slider.parentNode.style.setProperty('--split',slider.value+'%')
+for(const tab of tabs)tab.onclick=()=>{
+ for(const t of tabs)t.setAttribute('aria-pressed',String(tab===t))
+ document.querySelector('#before').src='before-'+tab.dataset.id+'.png'
+ document.querySelector('#after').src='play-'+tab.dataset.id+'.png'
+}
+</script>
+</html>
